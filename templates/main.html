@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaplify</title>
+    <link rel="stylesheet" href="../static/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.9.359/pdf.min.js"></script>
+    <script src="../static/scripts.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <a href="#home" class="logo"><span class="logo-text">Chaplify</span></a>
+            <div class="nav-right">
+                <button class="cta-button secondary"
+                    onclick="document.getElementById('upload').scrollIntoView({behavior: 'smooth'})">Upload PDF</button>
+                <button class="cta-button primary"
+                    onclick="document.getElementById('chat').scrollIntoView({behavior: 'smooth'})">Start
+                    Chatting</button>
+            </div>
+        </div>
+    </header>
+
+    <button class="scroll-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+    <section id="home" class="section">
+        <div class="container hero">
+            <div class="hero-text fade-in">
+                <h1 class="hero-title">Unlock Knowledge with Chaplify</h1>
+                <p class="hero-subtitle">
+                    Upload your PDF and ask questions about its content. Our AI-powered assistant provides accurate,
+                    context-aware answers to simplify your learning and research.
+                </p>
+                <div class="hero-actions">
+                    <button class="cta-button primary"
+                        onclick="document.getElementById('upload').scrollIntoView({behavior: 'smooth'})">Get
+                        Started</button>
+                    <button class="cta-button secondary"
+                        onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">Learn
+                        More</button>
+                </div>
+            </div>
+            <div class="hero-visual slide-in-right">
+                <div class="floating-cards">
+                    <div class="card card-1">
+                        <div class="card-icon">📄</div>
+                        <p class="card-text">Upload PDF</p>
+                    </div>
+                    <div class="card card-2">
+                        <div class="card-icon">💬</div>
+                        <p class="card-text">Ask Questions</p>
+                    </div>
+                    <div class="card card-3">
+                        <div class="card-icon">🤖</div>
+                        <p class="card-text">AI Insights</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>About Chaplify</h2>
+                <p>Learn about the mission behind our AI-powered PDF assistant.</p>
+            </div>
+            <div class="about-content reveal">
+                <p class="about-text">
+                    Chaplify is designed to make knowledge accessible by allowing users to interact with their PDF
+                    documents through an AI-powered chat interface. Built with modern web technologies, our goal is to
+                    simplify learning and research for everyone.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Chaplify?</h2>
+                <p>Explore the features that make interacting with your PDFs seamless and insightful.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card slide-in-left-on-scroll">
+                    <div class="feature-icon">📄</div>
+                    <h3>Easy PDF Upload</h3>
+                    <p>Upload your PDF documents quickly with our intuitive drag-and-drop interface.</p>
+                </div>
+                <div class="feature-card slide-in-right-on-scroll">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Answers</h3>
+                    <p>Get precise answers to your questions based on the content of your PDF.</p>
+                </div>
+                <div class="feature-card slide-in-left-on-scroll">
+                    <div class="feature-icon">📱</div>
+                    <h3>Cross-Platform Access</h3>
+                    <p>Use Chaplify on any device—desktop, tablet, or mobile—for flexible access.</p>
+                </div>
+                <div class="feature-card slide-in-right-on-scroll">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure Processing</h3>
+                    <p>Your PDFs are processed securely, with data privacy guaranteed.</p>
+                </div>
+                <div class="feature-card slide-in-left-on-scroll">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast Responses</h3>
+                    <p>Receive instant answers to your questions, powered by advanced AI.</p>
+                </div>
+                <div class="feature-card slide-in-right-on-scroll">
+                    <div class="feature-icon">📈</div>
+                    <h3>Contextual Insights</h3>
+                    <p>Gain deeper understanding with answers tailored to your document's content.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="upload" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Upload Your PDF</h2>
+                <p>Simply upload your PDF document to start exploring its contents with our AI assistant.</p>
+            </div>
+            <div class="upload-container">
+                <form id="pdfUploadForm" class="upload-form">
+                    <label for="pdfInput" class="upload-label" id="uploadLabel">
+                        <div class="upload-icon">📤</div>
+                        <span class="upload-text">Drag & Drop your PDF or Click to Browse</span>
+                    </label>
+                    <input type="file" id="pdfInput" accept="application/pdf" style="display: none;">
+                    <p id="selectedFileName" class="selected-file-name"></p>
+                    <button type="submit" id="uploadButton" class="cta-button primary" disabled
+                        style="opacity: 0.6;">Upload PDF</button>
+                    <p id="uploadStatus" class="upload-status"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="chat" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Chat with Your PDF</h2>
+                <p>Ask questions about your uploaded document and get instant, accurate responses.</p>
+            </div>
+            <div class="chat-container">
+                <div class="chat-window">
+                    <div id="chatMessages" class="chat-messages"></div>
+                    <form id="chatForm" class="chat-form">
+                        <input type="text" id="chatInput" placeholder="Ask a question about your PDF..." required>
+                        <button type="submit" class="cta-button primary">Send</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Answers to common questions about using Chaplify.</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item reveal">
+                    <div class="faq-question">Is Chaplify free to use?</div>
+                    <p class="faq-answer">Yes, our core PDF chat features are free to use.</p>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-question">What types of PDFs are supported?</div>
+                    <p class="faq-answer">Chaplify supports most PDF formats, including text-based and scanned
+                        documents.</p>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-question">How secure is my uploaded PDF?</div>
+                    <p class="faq-answer">Your PDFs are encrypted and processed securely, with no data shared with third
+                        parties.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <p>© 2025 Chaplify. All rights reserved.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#about" class="footer-link">About</a>
+                <a href="#contact" class="footer-link">Contact</a>
+                <a href="#privacy" class="footer-link">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
